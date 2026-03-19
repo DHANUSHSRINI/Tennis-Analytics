@@ -1,29 +1,56 @@
-# Tennis Analysis
+# Tennis AI - Advanced Match Analytics 🎾🚀
 
-## Introduction
- In this project, we will build a Tennis Analysis System to detect and track players and the tennis ball. For player detection, we will use a pre-trained YOLOv12 model, while for tennis ball detection, we will fine-tune the YOLOv5 model on a tennis ball dataset from Roboflow. Additionally, we will detect tennis court keypoints by fine-tuning a ResNet50 model on the tennis court keypoints dataset.
-To enhance the system, we will implement a player selection and filtering mechanism. Using the detected tennis court keypoints, we will detect the two players closest to the court.
+This project is a high-performance tennis analysis system that processes match videos to extract real-time player tracking, pose estimation, ball trajectory, and advanced performance metrics. It also features a 2D Top-Down Minimap and an interactive web dashboard.
 
-## Output Videos
-Here is a screenshot from one of the output videos:
+## ✨ Features
+- **Player Tracking**: Multi-person tracking with YOLOv12, filtered to focus on the two main active players.
+- **Pose Estimation**: High-fidelity keypoint detection (using YOLOv11m-pose) for technical analysis of strokes.
+- **Ball Tracking**: Precise ball detection and trajectory mapping using TrackNet.
+- **Court Detection**: Automatic court line identification and homography mapping.
+- **Minimap Overlay**: Real-time 2D top-down court visualization integrated into the video.
+- **Performance Metrics**:
+    - Ball Speed (Avg & Max km/h)
+    - Player Distance Covered (Meters)
+    - Movement Burst Intensity
+    - Shot Classification (Forehand, Backhand, Smash)
+- **Web Dashboard**: Modern, dark-mode single-page UI for results visualization.
 
-![Screenshot](output_videos/screenshot.jpg)
+## 🛠️ Installation
 
-## Models Used
-* YOLOv12 for player detection and tracking
-* Fine-Tuned YOLOv5 for tennis ball detection
-* Fine-Tuned ResNet-50 to detect tennis court keypoints
+### 1. Requirements
+Ensure you have Python 3.8+ installed. Then install the dependencies:
+```bash
+pip install -r requirements.txt
+```
 
-* Trained YOLOV5 model for Tennis Ball Detection: https://drive.google.com/file/d/1YGcN5Nmqsg0j0LN1p-I0dcH1ZCXNa2cs/view?usp=sharing
-* Trained tennis court key point detection model: https://drive.google.com/file/d/107F8wEAQa3jhzDKADDmqMry00mLfQ2rt/view?usp=sharing
-## Training
-* Tennis ball detetcor with YOLOv5: notebooks/tennis_ball_detector_training_yolov5.ipynb
-* Tennis court keypoints detection: notebooks/tennis_courts_keypoints_detector_50.ipynb
+### 2. Dependencies
+This project uses several deep learning repositories:
+- **TrackNet**: Used for ball tracking.
+- **TennisCourtDetector**: Used for court line detection and homography.
 
-## Requirements
-* python3.11
-* ultralytics
-* pytroch
-* numpy 
-* opencv
+### 3. Models
+Download and place the following weights in the root directory:
+- `yolo12n.pt` (Player detection)
+- `yolo11m-pose.pt` (Pose estimation)
+- `model_best (1).pt` (Ball tracking - TrackNet)
+- `model_tennis_court_det (1).pt` (Court detector)
 
+## 🚀 How to Run
+
+1. Place your input video in the root directory and name it `input_video.mp4`.
+2. Run the full analytics pipeline:
+```bash
+./run_pipeline.sh
+```
+3. Once completed, the final video will be saved in `output_videos/final_combo.mp4`.
+4. Open `dashboard/index.html` in your browser to view the interactive performance results.
+
+## 📁 Repository Structure
+- `trackers/`: Player and pose tracking logic.
+- `utils/`: Analytics, coordinate mapping, and video utilities.
+- `dashboard/`: Web interface for results.
+- `models/`: Pre-trained weight storage.
+
+---
+**Developed by DHANUSHSRINI**
+Powered by Advanced AI & Computer Vision.

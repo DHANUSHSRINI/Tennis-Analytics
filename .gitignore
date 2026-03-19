@@ -1,0 +1,43 @@
+# ML/Models
+*.pt
+*.pth
+models/
+runs/
+
+# Data & Output
+*.mp4
+*.avi
+*.mov
+output_videos/
+input_videos/
+input_30s.mp4
+player_tracking_data.json
+final_analytics.json
+tracker_stubs/
+
+# Logs & Debug
+*.log
+debug_*.py
+step*_verif.log
+pipeline_*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.venv/
+pyvenv.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

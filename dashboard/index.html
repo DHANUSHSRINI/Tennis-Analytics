@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis AI - Performance Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0e14;
+            --card-bg: #161b22;
+            --accent-color: #00f2ff;
+            --text-color: #e6edf3;
+            --secondary-text: #8b949e;
+            --border-color: #30363d;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--accent-color);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .stat-label {
+            color: var(--secondary-text);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 5px;
+            color: var(--accent-color);
+        }
+
+        .shot-distribution {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .shot-item {
+            text-align: center;
+        }
+
+        .shot-count {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .shot-name {
+            font-size: 11px;
+            color: var(--secondary-text);
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: var(--secondary-text);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TENNIS AI <span style="font-weight:300; color:#fff">PRO ANALYTICS</span></h1>
+        <div style="font-size:12px; color:var(--secondary-text)">MATCH ID: #WIMB-2026-001</div>
+    </header>
+
+    <div class="main-container">
+        <!-- Video Section -->
+        <div class="video-card">
+            <video controls autoplay loop muted>
+                <source src="../output_videos/final_combo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div style="margin-top:15px; display:flex; gap:10px">
+                <span style="background:#555; padding:4px 10px; border-radius:15px; font-size:10px">YOLOv12 TRACKING</span>
+                <span style="background:#555; padding:4px 10px; border-radius:15px; font-size:10px">POSE ESTIMATION</span>
+                <span style="background:#00f2ff; color:#000; padding:4px 10px; border-radius:15px; font-size:10px; font-weight:700">REAL-TIME ANALYTICS</span>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Max Ball Speed</div>
+                <div class="stat-value" id="max-speed">-- km/h</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Avg Ball Speed</div>
+                <div class="stat-value" id="avg-speed">-- km/h</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Player Distance Covered</div>
+                <div style="display:flex; justify-content:space-between; margin-top:10px">
+                    <div>
+                        <span class="stat-value" style="font-size:20px" id="p1-dist">-- m</span>
+                        <div class="shot-name">PLAYER 1</div>
+                    </div>
+                    <div style="text-align:right">
+                        <span class="stat-value" style="font-size:20px; color:#ffea00" id="p2-dist">-- m</span>
+                        <div class="shot-name">PLAYER 2</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Max Movement Burst</div>
+                <div style="display:flex; justify-content:space-between; margin-top:10px">
+                    <div>
+                        <span class="stat-value" style="font-size:20px" id="p1-burst">-- m</span>
+                        <div class="shot-name">PLAYER 1</div>
+                    </div>
+                    <div style="text-align:right">
+                        <span class="stat-value" style="font-size:20px; color:#ffea00" id="p2-burst">-- m</span>
+                        <div class="shot-name">PLAYER 2</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Shot Analysis</div>
+                <div class="shot-distribution">
+                    <div class="shot-item">
+                        <span class="shot-count" id="forehand-count">0</span>
+                        <span class="shot-name">FOREHAND</span>
+                    </div>
+                    <div class="shot-item">
+                        <span class="shot-count" id="backhand-count">0</span>
+                        <span class="shot-name">BACKHAND</span>
+                    </div>
+                    <div class="shot-item">
+                        <span class="shot-count" id="smash-count">0</span>
+                        <span class="shot-name">SMASH</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        POWERED BY ADVANCED AGENTIC CODING (ANTIGRAVITY)
+    </div>
+
+    <script>
+        // Manually inlined data to bypass file:// protocol security (CORS)
+        const analyticsData = {
+            "avg_ball_speed": 82.3978,
+            "max_ball_speed": 231.4067,
+            "player_1_distance": 17.6963,
+            "player_2_distance": 34.3615,
+            "max_player_1_movement_burst": 0.2772,
+            "max_player_2_movement_burst": 0.9485,
+            "shots": {
+                "Forehand": 0,
+                "Backhand": 0,
+                "Smash": 0
+            }
+        };
+
+        function populateStats(data) {
+            document.getElementById('max-speed').innerText = data.max_ball_speed.toFixed(1) + " km/h";
+            document.getElementById('avg-speed').innerText = data.avg_ball_speed.toFixed(1) + " km/h";
+            document.getElementById('p1-dist').innerText = data.player_1_distance.toFixed(1) + " m";
+            document.getElementById('p2-dist').innerText = data.player_2_distance.toFixed(1) + " m";
+            
+            document.getElementById('p1-burst').innerText = data.max_player_1_movement_burst.toFixed(2) + " m";
+            document.getElementById('p2-burst').innerText = data.max_player_2_movement_burst.toFixed(2) + " m";
+            
+            document.getElementById('forehand-count').innerText = data.shots.Forehand || 0;
+            document.getElementById('backhand-count').innerText = data.shots.Backhand || 0;
+            document.getElementById('smash-count').innerText = data.shots.Smash || 0;
+        }
+
+        // Try to load the data directly
+        populateStats(analyticsData);
+
+        // Fallback or refresh attempt (will still fail on file:// but good practice)
+        async function loadStats() {
+            try {
+                const response = await fetch('../output_videos/final_analytics.json');
+                const data = await response.json();
+                populateStats(data);
+            } catch (err) {
+                console.log("CORS/Security restricted fetch. Using inlined data.");
+            }
+        }
+        loadStats();
+    </script>
+</body>
+</html>
