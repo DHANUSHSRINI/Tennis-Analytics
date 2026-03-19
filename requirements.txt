@@ -1,2 +1,17 @@
 ultralytics
+torch
+opencv-python
+numpy
+scipy
+tqdm
+pandas
+matplotlib
+matplotlib-inline
+pillow
+pyyaml
+tensorboard
+scikit-learn
+filterpy
 lap
+pathlib
+gitpython

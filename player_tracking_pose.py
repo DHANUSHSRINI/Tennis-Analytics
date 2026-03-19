@@ -24,12 +24,12 @@ def main():
 
     # Detect and Track Players
     print("Initializing PlayerTracker...")
-    player_tracker = PlayerTracker(model_path="yolo12n.pt")
+    player_tracker = PlayerTracker(model_path="models/yolo12n.pt")
     
     # Initialize PoseEstimator with a larger model for better accuracy
     # Using yolo11m-pose.pt (medium) for good balance of speed and accuracy
     print("Initializing PoseEstimator with yolo11m-pose.pt...")
-    pose_estimator = PoseEstimator(model_path="yolo11m-pose.pt")
+    pose_estimator = PoseEstimator(model_path="models/yolo11m-pose.pt")
     
     print("Detecting and tracking players in frames...")
     # We set read_from_stub=False because this is a new video
